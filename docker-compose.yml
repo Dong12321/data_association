@@ -1,0 +1,56 @@
+services:
+  web:
+    build: .
+    restart: always
+    ports:
+      - "5001:5001"
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_APP=wsgi.py
+      - FLASK_ENV=production
+      - DATABASE_URL=mysql+pymysql://root:${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}@mysql:3306/flask_db
+      - SECRET_KEY=${DOCKER_SECRET_KEY:?Set DOCKER_SECRET_KEY}
+      - JWT_SECRET_KEY=${DOCKER_JWT_SECRET_KEY:?Set DOCKER_JWT_SECRET_KEY}
+    depends_on:
+      - mysql
+    networks:
+      - app-network
+
+  mysql:
+    image: mysql:5.7.43
+    restart: always
+    environment:
+      - MYSQL_DATABASE=flask_db
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
+    networks:
+      - app-network
+
+  # Nginx 反向代理
+  nginx:
+    image: nginx:1.28.0
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/fronted/dist:/usr/share/nginx/html:ro
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - app-network
+    depends_on:
+      - web
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql-data:

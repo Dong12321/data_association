@@ -1,0 +1,66 @@
+# Flask核心依赖
+Flask==2.3.3
+Werkzeug==2.3.7
+Jinja2==3.1.2
+itsdangerous==2.1.2
+click==8.1.7
+
+# 数据库相关
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.21
+Flask-Migrate==4.0.5
+# MySQLclient==2.2.0
+pymysql==1.1.0
+# 时区处理
+pytz==2025.2
+python-dateutil==2.9.0.post0
+
+# API相关
+Flask-RESTful==0.3.10
+Flask-Cors==4.0.0
+marshmallow==3.19.0
+Flask-Marshmallow==0.15.0
+marshmallow-sqlalchemy==0.29.0
+
+# 认证相关
+Flask-JWT-Extended==4.5.3
+passlib==1.7.4
+email-validator==2.0.0
+
+# 日志和监控
+Flask-Limiter==3.5.0
+python-dotenv==1.0.0
+
+# 测试相关
+pytest==7.4.2
+pytest-cov==4.1.0
+
+# 开发工具
+flask-shell-ipython==0.5.1
+black==23.9.1
+flake8==6.1.0
+
+# 生产环境
+gunicorn==21.2.0
+# gevent==23.9.1
+
+# PDF处理
+PyPDF2==3.0.1
+
+# Word文档处理
+python-docx==1.1.2
+
+# OpenAI SDK
+openai==1.84.0
+
+# token校验
+tiktoken==0.9.0
+
+# 关联检索辅助包：(把数据库 FDL_EO_Image.geometry 字段的二进制几何数据解析成可读的 WKT 字符串)
+shapely==2.0.7
+
+# HTTP请求库
+requests==2.32.0
+
+# 工作台只读导入关联规则目录
+openpyxl==3.1.5
